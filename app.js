@@ -3,7 +3,8 @@
 // ============================================================
 const SITE_CONFIG = {
   formEndpoint: "https://api.web3forms.com/submit",
-  web3formsKey: "dcaeee76-a0fb-4b60-88ae-cead4df8949c"
+  web3formsKey: "dcaeee76-a0fb-4b60-88ae-cead4df8949c",
+  whatsapp: "905306816087" // sayfada yazmaz, yalnızca WhatsApp düğmeleri kullanır
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -11,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileNav = document.getElementById("mobileNav");
   const form = document.getElementById("panelRequestForm");
   const formSuccess = document.getElementById("formSuccess");
-  const successMessage = document.getElementById("successMessage");
+  const formError = document.getElementById("formError");
   const copySummaryBtn = document.getElementById("copySummaryBtn");
   const resetFormBtn = document.getElementById("resetFormBtn");
   const detailsInput = document.getElementById("details");
@@ -34,19 +35,41 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Örnek kartlardan forma ön doldurma
-  document.querySelectorAll(".card-cta").forEach((btn) => {
+  // Seçilen konuyu forma yaz: tek satır tutulur, önceki seçimin yerine geçer
+  let autoChecked = [];
+  function applyPreset(preset, features) {
+    const line = `İlgilendiğim konu: ${preset}.\n`;
+    detailsInput.value = line + detailsInput.value.replace(/^İlgilendiğim konu: .*\n?/, "");
+    autoChecked.forEach((box) => (box.checked = false));
+    autoChecked = Array.from(form.querySelectorAll('input[name="features"]')).filter(
+      (box) => features.includes(box.value) && !box.checked
+    );
+    autoChecked.forEach((box) => (box.checked = true));
+  }
+
+  document.querySelectorAll(".card-cta, .card-cta-web").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const preset = btn.getAttribute("data-preset");
-      if (preset && detailsInput) {
-        const prefix = `İlgilendiğim örnek: ${preset}.\n`;
-        if (!detailsInput.value.includes(preset)) {
-          detailsInput.value = prefix + detailsInput.value;
-        }
-      }
-      document.getElementById("talep-formu")?.scrollIntoView({ behavior: "smooth" });
-      detailsInput?.focus();
+      applyPreset(btn.dataset.preset, btn.dataset.features.split("|"));
+      document.getElementById("talep-formu").scrollIntoView({ behavior: "smooth" });
+      detailsInput.focus({ preventScroll: true });
     });
+  });
+
+  // Alt sayfalardan gelen konu (index.html?konu=stok#talep-formu)
+  const topics = {
+    stok: ["Stok Takip Paneli", ["Stok Takibi"]],
+    randevu: ["Randevu Takip Paneli", ["Randevu / Müşteri"]],
+    oto: ["Oto Servis Takip Paneli", ["Randevu / Müşteri"]],
+    web: ["Web Sitesi / Online Mağaza", ["Web Sitesi / Online Mağaza"]]
+  };
+  const topicKey = new URLSearchParams(location.search).get("konu");
+  if (form && Object.keys(topics).includes(topicKey)) applyPreset(...topics[topicKey]);
+
+  // Telefon: en az 10 rakam
+  const phoneInput = document.getElementById("phone");
+  phoneInput?.addEventListener("input", () => {
+    const digits = phoneInput.value.replace(/\D/g, "").length;
+    phoneInput.setCustomValidity(digits >= 10 && digits <= 15 ? "" : "Telefon numaranızı başında 0 ile yazın, örn. 0532 123 45 67.");
   });
 
   // Form gönderimi
@@ -65,62 +88,68 @@ document.addEventListener("DOMContentLoaded", () => {
       ).map((el) => el.value);
 
       lastSummaryText = [
-        "Yeni Panel Talebi",
+        "Yeni Talep",
         "-----------------",
         `Ad Soyad: ${fullName}`,
         `İşletme: ${businessName}`,
         `Telefon: ${phone}`,
         email ? `E-posta: ${email}` : null,
-        `İstenen Modüller: ${selectedFeatures.length ? selectedFeatures.join(", ") : "Belirtilmedi"}`,
-        `Mevcut Yöntem: ${currentTool}`,
-        `Detay: ${details}`
+        `İstenenler: ${selectedFeatures.length ? selectedFeatures.join(", ") : "Belirtilmedi"}`,
+        `Mevcut Yöntem: ${currentTool || "Belirtilmedi"}`,
+        `Detay: ${details || "Belirtilmedi"}`
       ]
         .filter(Boolean)
         .join("\n");
 
-      // Harici form servisi tanımlıysa POST gönder
-      if (SITE_CONFIG.formEndpoint) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Gönderiliyor...";
-        try {
-          const response = await fetch(SITE_CONFIG.formEndpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              access_key: SITE_CONFIG.web3formsKey,
-              subject: `Yeni Panel Talebi: ${businessName}`,
-              from_name: "PanelAtölye Talep Formu",
-              fullName,
-              businessName,
-              phone,
-              email,
-              features: selectedFeatures.join(", "),
-              currentTool,
-              details
-            })
-          });
+      formError.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor...";
+      try {
+        const response = await fetch(SITE_CONFIG.formEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: SITE_CONFIG.web3formsKey,
+            subject: `Yeni Talep: ${businessName}`,
+            from_name: "PanelAtölye Talep Formu",
+            botcheck: form.elements.botcheck.checked,
+            fullName,
+            businessName,
+            phone,
+            email,
+            features: selectedFeatures.join(", "),
+            currentTool,
+            details
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error("Form gönderilemedi.");
 
-          if (!response.ok) {
-            throw new Error("Form gönderilemedi.");
-          }
-          successMessage.textContent =
-            "Talebiniz başarıyla iletildi. En kısa sürede size dönüş yapılacaktır.";
-        } catch (err) {
-          successMessage.textContent =
-            "Talebiniz gönderilirken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.";
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Talebi Gönder";
-        }
+        // Başarı ekranı yalnızca servis teslimi onaylayınca açılır
+        form.hidden = true;
+        formSuccess.hidden = false;
+        formSuccess.focus();
+      } catch {
+        formError.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Talebi Gönder";
       }
-
-      form.hidden = true;
-      formSuccess.hidden = false;
     });
   }
+
+  // WhatsApp düğmeleri: form doldurulduysa talep özetini, yoksa kısa bir selamı taşır
+  document.querySelectorAll("[data-whatsapp]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const text = btn.dataset.whatsapp === "ozet" && lastSummaryText
+        ? lastSummaryText
+        : "Merhaba, Panel Atölye sitesinden yazıyorum. İşletmem için bilgi almak istiyorum.";
+      window.open(`https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+  });
 
   // Özeti panoya kopyala
   if (copySummaryBtn) {
@@ -133,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
           copySummaryBtn.textContent = original;
         }, 2000);
       } catch {
-        alert("Kopyalama başarısız oldu, lütfen WhatsApp butonunu kullanın.");
+        alert("Kopyalama başarısız oldu, lütfen metni elle kopyalayın.");
       }
     });
   }

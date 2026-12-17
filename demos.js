@@ -25,7 +25,7 @@
     title: "Butik Kafe — Kasa ve Stok",
     preset: "Kafe / Restoran Kasa ve Stok Paneli",
     s: {
-      ciro: 14850, gider: 2400,
+      ciro: 14850, dun: 12585, gider: 2400,
       stock: [
         { n: "Kahve çekirdeği", v: 16, max: 80, low: 12, unit: "porsiyon" },
         { n: "Süt", v: 42, max: 80, low: 15, unit: "porsiyon" },
@@ -47,7 +47,7 @@
       const s = this.s, crit = s.stock.filter((x) => x.v <= x.low);
       return `
       <div class="d-stats">
-        <div class="d-stat"><span>Bugünkü ciro</span><b>${fmt(s.ciro)}</b><em class="up">+%18 düne göre</em></div>
+        <div class="d-stat"><span>Bugünkü ciro</span><b>${fmt(s.ciro)}</b><em class="up">+%${Math.round((s.ciro / s.dun - 1) * 100)} düne göre</em></div>
         <div class="d-stat"><span>Gider</span><b>${fmt(s.gider)}</b><em>tedarikçi ödemeleri</em></div>
         <div class="d-stat"><span>Net</span><b>${fmt(s.ciro - s.gider)}</b><em>gün sonu özeti</em></div>
       </div>
@@ -61,17 +61,18 @@
         </div>
         <div class="d-box">
           <h4>Stok durumu</h4>
-          <ul class="d-list">${s.stock.map((x) => {
+          <ul class="d-list">${s.stock.map((x, i) => {
             const low = x.v <= x.low, pct = Math.max(2, (x.v / x.max) * 100);
-            return `<li class="stk"><span>${x.n}<small>${x.v} ${x.unit}</small></span><span class="${low ? "tag bad" : "tag ok"}">${low ? "Kritik" : "Yeterli"}</span><i class="bar ${low ? "bad" : ""}" style="--w:${pct}%"></i></li>`;
+            return `<li class="stk"><span>${x.n}<small>${x.v} ${x.unit}</small></span>${low ? `<button class="tag bad" data-act="restock" data-i="${i}">Kritik · stok ekle</button>` : `<span class="tag ok">Yeterli</span>`}<i class="bar ${low ? "bad" : ""}" style="--w:${pct}%"></i></li>`;
           }).join("")}</ul>
         </div>
       </div>`;
     },
     act(a, el) {
+      if (a === "restock") { const x = this.s.stock[+el.dataset.i]; x.v = x.max; toast(`${x.n} stoğu yenilendi`); return this.render_(); }
       if (a !== "sell") return;
       const it = this.items[+el.dataset.i], s = this.s;
-      if (it.use.some((u) => s.stock[u].v <= 0)) return toast("Stok bitti, önce tedarik edin");
+      if (it.use.some((u) => s.stock[u].v <= 0)) return toast("Stok bitti, yandaki listeden stok ekleyin");
       it.use.forEach((u) => s.stock[u].v--);
       s.ciro += it.p;
       s.log.unshift({ t: now(), n: it.n + " satışı", a: it.p });
@@ -86,7 +87,6 @@
     title: "Güzellik Salonu — Randevular",
     preset: "Randevu ve Müşteri Takip Paneli",
     s: {
-      next: 0,
       slots: [
         { h: "09:00" }, { h: "10:00", n: "Elif K.", s: "Saç boyama", ok: true }, { h: "11:00", n: "Mert A.", s: "Kontrol", ok: true },
         { h: "12:00" }, { h: "13:00" }, { h: "14:00", n: "Ayşe D.", s: "Bakım", ok: false },
@@ -94,7 +94,7 @@
       ],
     },
     render() {
-      const sl = this.s.slots, booked = sl.filter((x) => x.n), wait = booked.filter((x) => !x.ok);
+      const sl = this.s.slots, booked = sl.filter((x) => x.n), wait = booked.filter((x) => !x.ok), rem = wait.filter((x) => !x.r);
       return `
       <div class="d-stats">
         <div class="d-stat"><span>Bugün</span><b>${booked.length}</b><em>randevu</em></div>
@@ -102,19 +102,19 @@
         <div class="d-stat"><span>Onay bekleyen</span><b class="${wait.length ? "warn" : ""}">${wait.length}</b><em>müşteri</em></div>
       </div>
       <div class="d-box">
-        <h4>Günün programı <small>boş saate dokunun · dolu randevuya dokunup onaylayın</small></h4>
+        <h4>Günün programı <small>boş saate dokunun · durum etiketine dokunup onaylayın</small></h4>
         <ul class="d-list slots">${sl.map((x, i) => x.n
-          ? `<li class="slot full" data-act="toggle" data-i="${i}" tabindex="0" role="button"><em>${x.h}</em><span>${x.n}<small>${x.s}</small></span><span class="${x.ok ? "tag ok" : "tag warn"}">${x.ok ? "Onaylı" : "Bekliyor"}</span><button class="x" data-act="del" data-i="${i}" aria-label="Randevuyu sil">×</button></li>`
+          ? `<li class="slot full"><em>${x.h}</em><span>${x.n}<small>${x.s}</small></span><button class="${x.ok ? "tag ok" : "tag warn"}" data-act="toggle" data-i="${i}">${x.ok ? "Onaylı" : x.r ? "Hatırlatıldı" : "Bekliyor"}</button><button class="x" data-act="del" data-i="${i}" aria-label="Randevuyu sil">×</button></li>`
           : `<li class="slot free" data-act="add" data-i="${i}" tabindex="0" role="button"><em>${x.h}</em><span class="mute">Boş — randevu ekle</span><span class="plus">+</span></li>`).join("")}</ul>
-        <button class="d-btn" data-act="remind" ${wait.length ? "" : "disabled"}>${wait.length ? `${wait.length} kişiye WhatsApp ile hatırlat` : "Tüm randevular onaylı"}</button>
+        <button class="d-btn" data-act="remind" ${rem.length ? "" : "disabled"}>${rem.length ? `${rem.length} kişiye WhatsApp ile hatırlat` : wait.length ? "Hatırlatıldı, müşteri onayı bekleniyor" : "Tüm randevular onaylı"}</button>
       </div>`;
     },
     act(a, el) {
       const i = +el.dataset.i, sl = this.s.slots;
-      if (a === "add") { const [n, s] = names[this.s.next++ % names.length]; sl[i] = { h: sl[i].h, n, s, ok: false }; }
+      if (a === "add") { const free = names.find(([n]) => !sl.some((x) => x.n === n)) || names[0]; const [n, s] = free; sl[i] = { h: sl[i].h, n, s, ok: false }; }
       else if (a === "toggle") sl[i].ok = !sl[i].ok;
       else if (a === "del") sl[i] = { h: sl[i].h };
-      else if (a === "remind") { const w = sl.filter((x) => x.n && !x.ok).length; sl.forEach((x) => x.n && (x.ok = true)); toast(`${w} hatırlatma gönderildi (örnek)`); }
+      else if (a === "remind") { const w = sl.filter((x) => x.n && !x.ok && !x.r); w.forEach((x) => (x.r = true)); toast(`${w.length} hatırlatma gönderildi (örnek)`); }
       else return;
       this.render_();
     },
@@ -139,7 +139,7 @@
       return `
       <div class="d-stats four">
         ${this.names.map((n, k) => `<div class="d-stat"><span>${n}</span><b>${c[k]}</b><em>sipariş</em></div>`).join("")}
-        <div class="d-stat"><span>Net kâr (örnek)</span><b class="up">${fmt(kar)}</b><em>teslim edilenlerden</em></div>
+        <div class="d-stat"><span>Net kâr (örnek)</span><b class="up">${fmt(kar)}</b><em>%38 kâr payı varsayımıyla</em></div>
       </div>
       <div class="d-box">
         <h4>Siparişler <small>durum etiketine dokunun, bir adım ilerlesin</small></h4>
@@ -149,7 +149,8 @@
     act(a, el) {
       if (a !== "step") return;
       const x = this.s.o[+el.dataset.i];
-      x.st = (x.st + 1) % 3;
+      if (x.st === 2) return;
+      x.st++;
       this.render_();
     },
   };
@@ -204,6 +205,11 @@
     const el = e.target.closest("[data-act]");
     if (!el || el.disabled) return;
     demos[cur].act(el.dataset.act, el);
+    // İçerik yeniden çizildi: klavye odağını aynı satıra geri ver
+    if (!el.isConnected) {
+      const i = el.dataset.i;
+      (body.querySelector(`[data-act="${el.dataset.act}"]${i ? `[data-i="${i}"]` : ""}`) || (i && body.querySelector(`[data-i="${i}"]`)))?.focus({ preventScroll: true });
+    }
   });
   body.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("li[data-act]")) { e.preventDefault(); e.target.click(); }
@@ -211,6 +217,8 @@
 
   const open = (k) => { cur = k; paint(); body.scrollTop = 0; document.documentElement.classList.add("modal-open"); dlg.showModal(); };
   document.querySelectorAll(".card-demo").forEach((b) => b.addEventListener("click", () => open(b.dataset.demo)));
+  const wanted = new URLSearchParams(location.search).get("demo");
+  if (order.includes(wanted)) open(wanted);
   dlg.addEventListener("close", () => document.documentElement.classList.remove("modal-open"));
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   document.getElementById("demoClose").addEventListener("click", () => dlg.close());

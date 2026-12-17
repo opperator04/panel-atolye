@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>html,body{background:#120b08}</style>
   <title>Kuaför, Klinik ve Esnaf İçin Basit Randevu Takip Paneli | PanelAtölye</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=2" />
+  <meta name="theme-color" content="#120b08" />
   <meta name="description" content="Kağıt ajanda ve WhatsApp karmaşasına son veren, kuaför, güzellik salonu, klinik ve danışmanlık işletmelerine özel mobil uyumlu randevu takip paneli. 48 saatte ücretsiz demo." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://opperator04.github.io/panel-atolye/randevu-takip-paneli.html" />
@@ -14,57 +16,117 @@
   <meta property="og:title" content="Küçük İşletmeler İçin Basit Randevu Takip Paneli | PanelAtölye" />
   <meta property="og:description" content="Müşteri randevularını, saatleri ve işlem geçmişini telefonunuzdan 5 saniyede yönetin." />
   <meta property="og:locale" content="tr_TR" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta property="og:image" content="https://opperator04.github.io/panel-atolye/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "Service",
     "name": "PanelAtölye Özel Randevu Takip Paneli",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web, iOS, Android",
     "description": "Kuaförler, güzellik salonları, klinikler ve randevulu çalışan küçük işletmeler için sade, mobil uyumlu özel randevu takip paneli.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "TRY",
-      "description": "48 saatte ücretsiz demo talep edilebilir."
+    "areaServed": "TR",
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "PanelAtölye",
+      "url": "https://opperator04.github.io/panel-atolye/"
     }
   }
   </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css?v=11" />
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__fx)document.documentElement.classList.remove('js')},2500)</script>
 </head>
 <body>
-  <header class="navbar">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="logo.svg" alt="PanelAtölye" class="brand-logo" />
+      <a href="index.html" class="brand" aria-label="PanelAtölye ana sayfa">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#e8683a"/><path d="M13 31V9h9.2c4.4 0 7 2.5 7 6.3s-2.6 6.3-7 6.3H13" fill="none" stroke="#1e0c04" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="26" width="7" height="2.6" rx="1.3" fill="#1e0c04" opacity=".55"/></svg>
+        <span class="brand-word">Panel<em>Atölye</em></span>
       </a>
+
       <nav class="nav-links" aria-label="Ana menü">
         <a href="index.html#ornekler">Örnek Paneller</a>
+        <a href="web-sitesi-tasarimi.html">Web Sitesi</a>
         <a href="index.html#nasil-calisir">Nasıl Çalışır?</a>
         <a href="index.html#sss">SSS</a>
-        <a href="index.html#talep-formu" class="btn btn-primary btn-sm">Ücretsiz Demo İste</a>
+        <a href="index.html?konu=randevu#talep-formu" class="btn btn-primary btn-sm">Talep Oluştur</a>
       </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html#ornekler">Örnek Paneller</a>
+      <a href="web-sitesi-tasarimi.html">Web Sitesi</a>
+        <a href="index.html#nasil-calisir">Nasıl Çalışır?</a>
+      <a href="index.html#sss">SSS</a>
+      <a href="index.html?konu=randevu#talep-formu" class="btn btn-primary">Talep Oluştur</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container">
-        <div class="hero-content" style="max-width: 780px;">
-          <div class="badge">Kuaför • Güzellik Salonu • Klinik • Servis</div>
-          <h1>Ajanda ve WhatsApp Yerine <span>Basit Randevu Takip Paneli</span></h1>
-          <p class="hero-subtitle">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="badge rise"><i></i>Kuaför • Güzellik Salonu • Klinik • Servis</div>
+          <h1 class="rise">Ajanda ve WhatsApp Yerine <em>Basit Randevu Takip Paneli</em></h1>
+          <p class="hero-subtitle rise">
             "Saat kaçta kim geliyordu?" karmaşasına son verin. Sadece bugünkü randevularınızı,
             müşteri notlarınızı ve boş saatlerinizi gösteren, telefondan çalışan özel randevu paneli hazırlıyorum.
           </p>
-          <div class="hero-actions">
-            <a href="index.html#talep-formu" class="btn btn-primary btn-lg">Ücretsiz Randevu Paneli Demomunu İste</a>
-            <a href="index.html#ornekler" class="btn btn-outline btn-lg">Diğer Örneklere Bak</a>
+          <div class="hero-actions rise">
+            <a href="index.html?konu=randevu#talep-formu" class="btn btn-primary btn-lg">Ücretsiz Randevu Paneli Demosu İste</a>
+            <a href="index.html?demo=salon" class="btn btn-outline btn-lg">Canlı Örneği Aç</a>
+          </div>
+        </div>
+
+        <div class="mockup-stage rise" style="max-width: 760px">
+          <div class="hero-mockup" id="mockup" role="group" aria-label="Örnek Randevu Takvimi">
+            <div class="mockup-header">
+              <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="mockup-title">Randevu Takvimi</div>
+              <span class="mockup-status"><i></i>Örnek</span>
+            </div>
+            <div class="mockup-body">
+              <div class="stat-row">
+                <div class="stat-card">
+                  <span class="stat-label">Saat aralığı</span>
+                  <strong class="stat-value">3</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Randevu</span>
+                  <strong class="stat-value">2</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Boş saat</span>
+                  <strong class="stat-value">1</strong>
+                </div>
+              </div>
+              <div class="mockup-list">
+                <div class="mockup-list-header"><span>Salon programı</span><span class="pill">Bugün</span></div>
+                <div class="mockup-item">
+                  <div><strong>10.00 – 11.00</strong><small>Saç kesimi</small></div>
+                  <span class="amount">Dolu</span>
+                </div>
+                <div class="mockup-item">
+                  <div><strong>11.00 – 12.00</strong><small>Randevu yok</small></div>
+                  <span class="amount positive">Boş</span>
+                </div>
+                <div class="mockup-item">
+                  <div><strong>12.00 – 13.00</strong><small>Saç bakımı</small></div>
+                  <span class="amount">Dolu</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -72,32 +134,32 @@
 
     <section class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-tag">Neler Yapabilirsiniz?</span>
           <h2>Randevu Panelinde Sadece İşinize Yarayan Özellikler</h2>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>1. Günlük ve Haftalık Net Takvim</summary>
+        <div class="cards-grid">
+          <article class="card reveal">
+            <h3>Günlük ve Haftalık Net Takvim</h3>
             <p>Bugün kimin saat kaçta randevusu var, hangi saatler boş tek ekranda görün. Çakışan randevuları ve unutulan notları ortadan kaldırın.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>2. Müşteri İşlem Geçmişi</summary>
+          </article>
+          <article class="card reveal">
+            <h3>Müşteri İşlem Geçmişi</h3>
             <p>Müşterinin adını yazdığınızda önceki ziyaretlerini, yapılan işlemleri ve özel notları (ör. boya kodu, bakım tarihi) anında görün.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>3. Tek Tıkla WhatsApp Hatırlatma</summary>
+          </article>
+          <article class="card reveal">
+            <h3>Tek Tıkla WhatsApp Hatırlatma</h3>
             <p>Randevu saati yaklaşan müşteriye panel üzerinden tek dokunuşla hazır WhatsApp hatırlatma mesajı gönderin; gelmeyen randevuları azaltın.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>4. Hangi İşletmeler İçin Uygun?</summary>
+          </article>
+          <article class="card reveal">
+            <h3>Hangi İşletmeler İçin Uygun?</h3>
             <p>Kuaför ve berberler, güzellik ve bakım merkezleri, diyetisyen ve psikolog klinikleri, oto yıkama/detaylandırma ve özel ders stüdyoları için işletmeye özel uyarlanır.</p>
-          </details>
+          </article>
         </div>
 
-        <div style="margin-top: 2.5rem; text-align: center;">
-          <a href="index.html#talep-formu" class="btn btn-primary btn-lg">48 Saatte Ücretsiz Demo Oluştur</a>
+        <div class="hero-actions">
+          <a href="index.html?konu=randevu#talep-formu" class="btn btn-primary btn-lg">48 Saatte Ücretsiz Demo Oluştur</a>
         </div>
       </div>
     </section>
@@ -107,15 +169,22 @@
     <div class="container footer-inner">
       <div>
         <strong class="brand-text">Panel<span>Atölye</span></strong>
-        <p>Küçük işletmeler için sade, hızlı ve özel yönetim panelleri.</p>
+        <p>Küçük işletmeler için sade, hızlı takip panelleri ve web siteleri.</p>
       </div>
       <div class="footer-links">
-        <a href="index.html">Ana Sayfa</a>
+        <a href="index.html#ornekler">Örnekler</a>
+        <a href="index.html#nasil-calisir">Süreç</a>
+        <a href="index.html?konu=randevu#talep-formu">Talep Oluştur</a>
         <a href="stok-takip-paneli.html">Stok Takip Paneli</a>
-        <a href="index.html#talep-formu">Talep Oluştur</a>
+        <a href="randevu-takip-paneli.html">Randevu Takip Paneli</a>
+        <a href="oto-servis-takip-paneli.html">Oto Servis Paneli</a>
+        <a href="web-sitesi-tasarimi.html">Web Sitesi Tasarımı</a>
         <a href="https://www.instagram.com/panelatolye.tr/" target="_blank" rel="noopener noreferrer">Instagram (@panelatolye.tr)</a>
       </div>
     </div>
   </footer>
+
+  <script src="app.js?v=9"></script>
+  <script src="fx.js?v=8"></script>
 </body>
 </html>

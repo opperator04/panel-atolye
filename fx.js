@@ -10,9 +10,17 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // Arka plan videosu: hareket azaltma tercihinde durdur
+  // Arka plan videosu: yalnızca geniş ekranda yüklenir; telefonda poster görünür
   const vid = document.getElementById("heroVideo");
-  if (vid && reduce) { vid.removeAttribute("autoplay"); vid.pause(); }
+  if (vid && !reduce && !navigator.connection?.saveData && window.matchMedia("(min-width: 901px)").matches) {
+    const src = vid.querySelector("source");
+    src.src = src.dataset.src;
+    vid.load();
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) vid.play().catch(() => {});
+      else vid.pause();
+    }).observe(vid);
+  }
 
   // Görünce belirme
   const items = document.querySelectorAll(".reveal");
@@ -108,7 +116,7 @@
   const heroContent = document.querySelector(".hero-content");
   const manifesto = document.getElementById("manifesto");
   const showcase = document.getElementById("showcase");
-  const phone = document.getElementById("phone");
+  const phone = document.getElementById("phoneMockup");
   const steps = showcase ? showcase.querySelectorAll(".show-steps li") : [];
   const dots = showcase ? showcase.querySelectorAll(".show-dots i") : [];
   const screens = phone ? phone.querySelectorAll(".screen") : [];
@@ -136,7 +144,7 @@
 
     if (hero && y < vh * 1.6) {
       // Başlık yukarı kayarken solar ve küçülür
-      const p = clamp(y / (vh * 0.55));
+      const p = clamp(y / Math.max(vh * 0.55, heroContent ? heroContent.offsetHeight : 0));
       if (heroContent) {
         heroContent.style.opacity = (1 - p).toFixed(3);
         heroContent.style.transform = `translateY(${(-p * 70).toFixed(1)}px) scale(${(1 - p * 0.07).toFixed(3)})`;
@@ -159,8 +167,8 @@
         const a = clamp(f - i);
         const hl = w.classList.contains("hl");
         w.style.color = hl
-          ? `rgba(52,211,153,${(0.14 + 0.86 * a).toFixed(3)})`
-          : `rgba(242,247,244,${(0.14 + 0.86 * a).toFixed(3)})`;
+          ? `rgba(255,154,104,${(0.14 + 0.86 * a).toFixed(3)})`
+          : `rgba(251,243,234,${(0.14 + 0.86 * a).toFixed(3)})`;
       });
     }
 
