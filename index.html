@@ -102,6 +102,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css?v=11" />
+  <link rel="stylesheet" href="hero.css?v=1" />
+  <link rel="stylesheet" href="demos.css?v=1" />
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__fx)document.documentElement.classList.remove('js')},2500)</script>
 </head>
 <body>
@@ -138,94 +140,78 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero">
-      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="hero-poster.jpg" aria-hidden="true">
-        <source data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261022_235442_c62146c2-3f2f-46c0-ab51-649a4aa26cf5.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <div class="badge rise" style="--d:.05s"><i></i>Küçük işletmeler &amp; esnaflar için</div>
-          <h1 class="rise" style="--d:.15s">Defter karmaşasına son.<br />İşiniz <em>tek ekranda.</em></h1>
-          <p class="hero-subtitle rise" style="--d:.3s">
-            Excel tabloları, kağıt defterler ve WhatsApp mesajları arasında kaybolmayın.
-            Sadece sizin kullandığınız özellikleri içeren, telefondan ve bilgisayardan açılan özel takip panelleri ve web siteleri hazırlıyorum.
-          </p>
-          <div class="hero-actions rise" style="--d:.42s">
-            <a href="#talep-formu" class="btn btn-primary btn-lg">Ücretsiz Talep Oluştur</a>
-            <a href="#ornekler" class="btn btn-outline btn-lg">Örnekleri İncele</a>
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="container">
+        <div class="intro">
+          <p class="eyebrow">Küçük işletmeler ve esnaf için</p>
+          <h1 id="home-title">Defterden <em>tek ekrana.<svg aria-hidden="true" viewBox="0 0 320 17" preserveAspectRatio="none">
+            <path fill="currentColor" d="M2 13C70 2 196-5 303 5c20 2 19 5 1 4C178 3 87 9 9 16c-9 1-11-1-7-3Z"/>
+            <path fill="currentColor" d="M107 14c53-7 141-9 179-5-59 0-118 2-179 5Z"/>
+          </svg></em></h1>
+          <p class="description">Stok, sipariş, randevu ve kasa takibiniz için telefonda ve bilgisayarda çalışan, işletmenize özel bir panel hazırlıyorum. İlk demo 48 saatte hazır.</p>
+          <div class="actions">
+            <a href="#talep-formu" class="btn btn-primary btn-lg">Ücretsiz talep oluştur
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <a href="#ornekler" class="btn btn-outline btn-lg">Örnekleri gör</a>
           </div>
-          <div class="hero-trust rise" style="--d:.52s">
-            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Karmaşık kurulum yok</span>
-            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Telefon &amp; PC uyumlu</span>
-            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>48 saatte ilk demo</span>
-          </div>
+          <a href="#web-sitesi" class="web-link">
+            <svg class="store" aria-hidden="true" viewBox="0 0 52 44">
+              <rect x="3" y="3" width="46" height="37" rx="5" fill="#41261b" stroke="#c77650" stroke-width="1.5"/>
+              <path d="M7 21h38v15H7z" fill="#ffdbb7"/>
+              <path d="M29 36V25h9v11M12 25h12v7H12z" fill="#723521"/>
+              <path d="M2 17.5 7 11h38l5 6.5a4.8 4.8 0 0 1-9.6 0 4.8 4.8 0 0 1-9.6 0 4.8 4.8 0 0 1-9.6 0 4.8 4.8 0 0 1-9.6 0 4.8 4.8 0 0 1-9.6 0Z" fill="#ed7346"/>
+              <path d="M11.6 17.5 14.6 11h7.6l-1 6.5a4.8 4.8 0 0 1-9.6 0m19.2 0-1-6.5h7.6l3 6.5a4.8 4.8 0 0 1-9.6 0" fill="#ffe7cc"/>
+              <path d="M8 7h.2m4 0h.2m4 0h.2" stroke="#ffd6b3" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Web sitesi ve online mağaza</span>
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
         </div>
 
-        <!-- Etkileşimli Mini Panel Önizlemesi -->
-        <div class="mockup-stage rise" style="--d:.65s">
-          <div class="float-chip chip-a" aria-hidden="true">
-            <span class="chip-ic warn"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
-            <span><strong>Kritik stok</strong><small>Kahve çekirdeği azaldı</small></span>
-          </div>
-          <div class="float-chip chip-b" aria-hidden="true">
-            <span class="chip-ic ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <span><strong>Randevu onaylandı</strong><small>Yarın 11:30 · hatırlatma gitti</small></span>
-          </div>
-
-          <div class="hero-mockup" id="mockup" aria-label="Örnek işletme paneli önizlemesi">
-            <div class="mockup-header">
-              <div class="mockup-dots"><span></span><span></span><span></span></div>
-              <div class="mockup-title">Butik Kafe — Günlük Özet Paneli</div>
-              <span class="mockup-status"><i></i>Canlı</span>
+        <figure class="preview">
+          <img class="records" src="hero-kayitlar.svg" width="540" height="168" alt="Defterdeki süt ve krema gideri, Excel’deki kahve stoku ve WhatsApp’taki kahve siparişi aynı panelde bir araya geliyor." />
+          <div class="ledger">
+            <div class="ledger-title">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 9h14v4a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h1.5a3 3 0 0 1 0 6H16M3 21.5h15M7 6c1.6-1.7-1.5-2.1 0-4m5 4c1.6-1.7-1.5-2.1 0-4"/>
+              </svg>
+              <strong>Kafe paneli</strong>
+              <span>Örnek</span>
             </div>
-            <div class="mockup-body">
-              <div class="stat-row">
-                <div class="stat-card">
-                  <span class="stat-label">Bugünkü Ciro</span>
-                  <strong class="stat-value" data-count="14850" data-prefix="₺">₺14.850</strong>
-                  <span class="stat-trend up">+%18 düne göre</span>
-                </div>
-                <div class="stat-card">
-                  <span class="stat-label">Açık Sipariş</span>
-                  <strong class="stat-value" data-count="7">7</strong>
-                  <span class="stat-trend">2 tanesi kuryede</span>
-                </div>
-                <div class="stat-card">
-                  <span class="stat-label">Kritik Stok</span>
-                  <strong class="stat-value warning">1 Ürün</strong>
-                  <span class="stat-trend">Kahve çekirdeği azaldı</span>
-                </div>
-              </div>
-
-              <div class="mockup-split">
-                <div class="mockup-list">
-                  <div class="mockup-list-header"><span>Son İşlemler</span><span class="pill">Bugün</span></div>
-                  <div class="mockup-item">
-                    <div><strong>Toptancı Ödemesi — Süt &amp; Krema</strong><small>14:20 • Nakit</small></div>
-                    <span class="amount negative">-₺2.400</span>
-                  </div>
-                  <div class="mockup-item">
-                    <div><strong>Masa 4 &amp; 8 Toplam Tahsilat</strong><small>15:05 • Kredi Kartı</small></div>
-                    <span class="amount positive">+₺1.920</span>
-                  </div>
-                  <div class="mockup-item">
-                    <div><strong>Kurumsal Kahve Siparişi (12 Kutu)</strong><small>16:10 • Havale Bekliyor</small></div>
-                    <span class="amount pending">₺3.600</span>
-                  </div>
-                </div>
-                <div class="mockup-chart" aria-hidden="true">
-                  <div class="mockup-list-header"><span>Haftalık Ciro</span><span class="pill">Pzt–Paz</span></div>
-                  <div class="bars">
-                    <i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:49%"></i><i style="--h:71%"></i><i style="--h:63%"></i><i style="--h:88%"></i><i class="hot" style="--h:100%"></i>
-                  </div>
-                  <div class="bars-x"><span>P</span><span>S</span><span>Ç</span><span>P</span><span>C</span><span>C</span><span>P</span></div>
-                </div>
-              </div>
+            <div class="turnover">
+              <p>Bugünkü ciro<strong>14.850 ₺</strong></p>
+              <svg aria-hidden="true" viewBox="0 0 224 70">
+                <defs>
+                  <linearGradient id="turnover-fill" x2="0" y2="1">
+                    <stop stop-color="#ed7746" stop-opacity=".4"/>
+                    <stop offset="1" stop-color="#ed7746" stop-opacity="0"/>
+                  </linearGradient>
+                  <path id="turnover-line" d="M2 55C14 55 25 38 37 38S58 48 71 48s22-23 35-23 22 10 35 10 22-20 35-20 22 6 38-7"/>
+                </defs>
+                <path stroke="#d8c7b9" stroke-dasharray="3 5" d="M2 9h212M2 32h212M2 55h212"/>
+                <path fill="url(#turnover-fill)" d="M2 55C14 55 25 38 37 38S58 48 71 48s22-23 35-23 22 10 35 10 22-20 35-20 22 6 38-7v62H2Z"/>
+                <use href="#turnover-line" fill="none" stroke="#db5622" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="214" cy="8" r="8" fill="#fad3bf"/>
+                <circle cx="214" cy="8" r="4.5" fill="#c44b1a"/>
+              </svg>
             </div>
+            <dl>
+              <div>
+                <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V3l3.5 2L12 3l3.5 2L19 3v18l-3.5-2-3.5 2-3.5-2zM9 10h6m-6 4h4"/></svg>Süt ve krema</dt>
+                <dd>−2.400 ₺</dd>
+              </div>
+              <div>
+                <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Kahve stoku</dt>
+                <dd>16 porsiyon</dd>
+              </div>
+              <div>
+                <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zm4 2V6a4 4 0 0 1 8 0v4"/></svg>Kahve siparişi</dt>
+                <dd>12 kutu</dd>
+              </div>
+            </dl>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
 
@@ -278,7 +264,7 @@
           <article class="card reveal">
             <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.5 12 12.5l8.7-5M12 22V12.5"/></svg></div>
             <h3>E-Ticaret &amp; Üretim Atölyesi</h3>
-            <p>Sipariş durumu, kargo takip numaraları, hammadde stoğu ve net kâr hesabı.</p>
+            <p>Sipariş durumu, kargo takip numaraları, hammadde stoku ve net kâr hesabı.</p>
             <ul class="card-features">
               <li>Hazırlanıyor / Kargoda / Teslim takibi</li>
               <li>Maliyet ve kâr marjı özeti</li>
@@ -573,22 +559,31 @@
 
   <dialog class="demo" id="demoDialog" aria-labelledby="demoTitle">
     <div class="demo-bar">
-      <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-      <strong id="demoTitle">Örnek panel</strong>
-      <span class="demo-live"><i></i>Canlı demo</span>
+      <div class="demo-brand">
+        <span id="demoIcon" aria-hidden="true"></span>
+        <div><strong id="demoTitle">Örnek panel</strong>
+          <span class="demo-live">Örnek veriler · 18 Ara<span>lık Cuma</span></span>
+        </div>
+      </div>
+      <div class="demo-tabs" id="demoTabs" role="tablist" aria-label="Örnek paneller"></div>
+      <button type="button" id="demoQuick"></button>
       <button type="button" class="demo-x" id="demoClose" aria-label="Kapat">×</button>
     </div>
-    <div class="demo-tabs" id="demoTabs" role="tablist" aria-label="Örnek paneller"></div>
-    <div class="demo-body" id="demoBody"></div>
-    <div class="demo-foot">
-      <span>Bu bir örnektir, girdiğiniz bilgiler kaydedilmez. Kendi işinize göre hazırlarım.</span>
-      <button type="button" class="btn btn-primary btn-sm" id="demoAsk">Buna benzer bir panel iste</button>
+    <div class="demo-panel" id="demoPanel" role="tabpanel">
+      <div id="demoViews" role="tablist" aria-label="Panel ekranları"></div>
+      <div class="demo-body" id="demoBody" role="tabpanel" tabindex="0"></div>
     </div>
-    <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+    <div class="demo-foot">
+      <div class="demo-info">
+        <span>Bu bir örnektir, girdiğiniz bilgiler kaydedilmez. Kendi işinize göre hazırlarım.</span>
+        <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+      </div>
+      <button type="button" id="demoAsk">Buna benzer bir panel iste <span aria-hidden="true">→</span></button>
+    </div>
   </dialog>
 
   <script src="app.js?v=11"></script>
   <script src="fx.js?v=8"></script>
-  <script src="demos.js?v=9"></script>
+  <script src="demos.js?v=10"></script>
 </body>
 </html>

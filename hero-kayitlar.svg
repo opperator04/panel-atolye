@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 168" width="540" height="168">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#ffe0a1"/>
+      <stop offset=".25" stop-color="#fff1c9"/>
+      <stop offset=".85" stop-color="#ffe6ac"/>
+      <stop offset="1" stop-color="#edc17b"/>
+    </linearGradient>
+    <linearGradient id="wire">
+      <stop stop-color="#653821"/>
+      <stop offset=".45" stop-color="#ffdbab"/>
+      <stop offset="1" stop-color="#985a30"/>
+    </linearGradient>
+    <g id="ring">
+      <ellipse cy="8" rx="4" ry="3.7" fill="#744025"/>
+      <path d="M0 8C-2 5-3-9 1-10S6-6 6-2" fill="none" stroke="#492e21" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 8C-2 5-3-9 1-10S6-6 6-2" fill="none" stroke="url(#wire)" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+    <linearGradient id="bubble" x2=".25" y2="1">
+      <stop stop-color="#ecffda"/>
+      <stop offset="1" stop-color="#c6f4b6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Spiralli defter -->
+  <g transform="translate(8 28) rotate(-9 74 45)">
+    <rect y="2" width="150" height="94" rx="4" fill="#ad6636"/>
+    <rect y="1" width="150" height="92" rx="4" fill="#eac78a"/>
+    <path fill="url(#paper)" d="M4 0H146Q150 0 150 4V72L131 91H4Q0 91 0 87V4Q0 0 4 0Z"/>
+    <path stroke="#b88142" opacity=".5" d="M0 22h150M0 45h150M0 68h150"/>
+    <path stroke="#db7155" opacity=".6" d="M17 14v77"/>
+    <path fill="#bb8848" opacity=".6" d="M127 91q6-12 3-20l20 1-19 19z"/>
+    <path fill="#fff6da" d="M131 91q5-12 1-18l18-1z"/>
+    <use href="#ring" x="13"/><use href="#ring" x="33"/><use href="#ring" x="53"/>
+    <use href="#ring" x="73"/><use href="#ring" x="93"/><use href="#ring" x="113"/><use href="#ring" x="133"/>
+    <!-- Süt + krema -->
+    <g fill="none" stroke="#37364c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M39 29c4-8-11-3-12 2-1 3 11 3 10 8-1 6-15 7-13 2m19-8c-4 14 1 11 7 0-2 8-2 10 2 9m-7-14v.8m5-1v.8m11-3c-4 11-8 22 2 14m-9-7 10-1m6 5 11-1m-5-5-1 11"/>
+      <path d="M92 24 87 42l3-7 8-5-8 7q3 7 8 4l4-10-2 9q5-11 9-8m-.5 6c11-5 4-11 .6-3-3 7 2 10 8 3l2-6-2 10q7-18 6 0 8-20 6-2 0 3 3 0m9-7c-6-5-12 13-6 9l6-9q-4 11 2 8"/>
+      <!-- 2.400 ₺ -->
+      <path d="M34 55c6-9 16-5 7 4l-9 8 11-1m5 0 .1-.8M60 50l-9 11 13-1m-3-5-3 12M75 51c-7-3-12 16-6 16 7 0 11-17 5-16m14 0c-7-3-12 16-6 16 7 0 11-17 5-16M103 50l-3 17q10-1 13-10m-16 1 12-4m-12 8 11-4"/>
+    </g>
+    <path d="M25 77q47-7 91-3-55-1-89 5z" fill="#c65d36"/>
+  </g>
+
+  <!-- Stok tablosu -->
+  <g transform="translate(190 6) rotate(-2 79 48)" font-family="Arial, sans-serif">
+    <rect y="3" width="158" height="99" rx="8" fill="#77ac83"/>
+    <rect width="158" height="99" rx="8" fill="#f6faed"/>
+    <path fill="#166444" d="M0 8q0-8 8-8h142q8 0 8 8v28H0Z"/>
+    <rect x="10" y="6" width="24" height="24" rx="3" fill="#f1fff3"/>
+    <path d="m17 11 10 14m0-14L17 25" stroke="#166444" stroke-width="3.4"/>
+    <text x="43" y="25" font-weight="bold" font-size="20" fill="#fff">Excel</text>
+    <path d="M106 36v63M0 68h158" fill="none" stroke="#a6c2ae" stroke-width="1.5"/>
+    <path fill="#d6efda" stroke="#117340" stroke-width="2.5" d="M106 37h51v31h-51z"/>
+    <path fill="#117340" d="M153 64h8v8h-8z"/>
+    <g fill="#264436" font-size="19">
+      <text x="12" y="59">Kahve</text><text x="12" y="90">Süt</text>
+      <text x="120" y="59" font-weight="bold">16</text><text x="120" y="90">42</text>
+    </g>
+  </g>
+
+  <!-- Sipariş mesajı -->
+  <g transform="translate(373 30) rotate(8 80 40)" font-family="Arial, sans-serif">
+    <path fill="url(#bubble)" d="M16 0h129q16 0 16 16v50q0 12 7 18-11 1-20-5H16Q0 79 0 63V16Q0 0 16 0Z"/>
+    <path fill="#13864b" d="M13 37l2-8a14 14 0 1 1 5 5z"/>
+    <path fill="#fff" d="M22 13q1-1 2 1l2 4c.6 1-2 2.7-1.6 3.3a13 13 0 0 0 5 4.3c1 .4 2.2-2.8 3.2-2.3l3.6 1.8c1.8 1-.1 4.9-3.6 4.8-5.8-.2-14-8.3-13.5-13.2 0-2.1 1.6-3.7 2.9-3.7Z"/>
+    <text x="47" y="29" font-size="18" fill="#185639" font-weight="bold">WhatsApp</text>
+    <text x="13" y="58" font-size="18" fill="#193323">12 kutu kahve</text>
+    <path d="m126 67 4 4 9-10m-3 7 3 3 9-10" fill="none" stroke="#136e89" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Her kayıt aynı ekrana -->
+  <g fill="none" stroke="#ff9a68" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M117 129q27 30 80 29m-14-12 16 12-18 7"/>
+    <path d="M268 120q-2 16 2 39m-13-13 13 15 10-17"/>
+    <path d="M423 124q-27 35-80 34m14-13-16 13 18 7"/>
+  </g>
+</svg>
