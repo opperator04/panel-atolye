@@ -558,3 +558,4 @@ dialog.demo #demoNote .actions { margin-top: 10px; }
 
 /* home.css'teki .badge alt boşluğu kutu başlıklarını kaydırmasın */
 dialog.demo .badge { margin: 0; }
+dialog.demo #demoDate { font-weight: inherit; }

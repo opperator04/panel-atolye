@@ -1,4 +1,4 @@
-// PanelAtölye — 18 Aralık Cuma, örnek iş günü. Değişiklikler yalnızca bu sayfada yaşar.
+// PanelAtölye — örnek iş günü her zaman bugündür. Değişiklikler yalnızca bu sayfada yaşar.
 (() => {
   const dlg = document.getElementById("demoDialog");
   if (!dlg || typeof dlg.showModal !== "function") {
@@ -22,8 +22,21 @@
   };
   const mean = (total, count) => count ? money(total / count) : "—";
   const sum = (rows, value = (x) => x.amount) => rows.reduce((t, x) => t + value(x), 0);
-  const date = (day) => day + " Ara";
+  // Kayıtlardaki gün sayıları 18 = bugün olacak şekilde yazıldı (17 dün, 0 on sekiz gün önce).
   const today = 18;
+  const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const weekdays = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+  const start = new Date();
+  const realDay = (day) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + day - today, 12);
+  const date = (day) => {
+    const d = realDay(day);
+    return d.getDate() + " " + months[d.getMonth()].slice(0, 3);
+  };
+  const dateLabel = dlg.querySelector("#demoDate");
+  if (dateLabel) {
+    const month = months[start.getMonth()];
+    dateLabel.innerHTML = ` · ${start.getDate()} ${month.slice(0, 3)}<span>${month.slice(3)} ${weekdays[start.getDay()]}</span>`;
+  }
   const stamp = "14:30";
   let toastT;
   function toast(message = "") {
@@ -148,7 +161,7 @@
         <path class="guides" d="M0 16H600M0 47H600M0 78H600M0 109H600"/>
         <path class="area" d="${path} V110H0Z"/><path class="curve" d="${path}"/>
       </svg>
-      ${["Cmt", "Paz", "Pzt", "Sal", "Çar", "Per", "Bugün"].map((day, i) =>
+      ${[12, 13, 14, 15, 16, 17].map((d) => ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"][realDay(d).getDay()]).concat("Bugün").map((day, i) =>
         `<div style="--y:${y[i] / 1.1}%"><span>${day}</span><b>${number(amounts[i])}</b></div>`).join("")}
       </div>`, badge("Türk lirası"), "plot-box");
   }
@@ -238,18 +251,18 @@
   const states = ["Bekliyor", "Onaylı", "Tamamlandı", "Gelmedi"];
   const hours = Array.from({ length: 12 }, (_, i) => String(9 + i).padStart(2, "0") + ":00");
   const slots = [
-    ["Elif K.", 3, 2, "22 Kas · Dip boya, açık kestane.", "Renk kodu 5.3 • Kontrol 8 Ocak"],
-    ["Mert A.", 0, 2, "20 Kas · Makasla kısa kesim.", "Yanlar kısa, üstler uzun."],
-    ["Selin Y.", 2, 2, "", "Nem bakımı • Kontrol 2 Ocak"],
-    ["Emre S.", 4, 3, "4 Ara · Sakal düzeltme.", "Yeni saat için arayın."],
-    ["Duygu P.", 1, 2, "13 Ara · Dalgalı fön.", "Uçlara hafif dalga."],
-    ["Ayşe D.", 2, 1, "27 Kas · Protein bakımı.", "Saç uçları kuru."],
-    ["Can B.", 0, 0, "16 Kas · Saç kesimi.", "Ense doğal kalsın."],
+    ["Elif K.", 3, 2, date(-8) + " · Dip boya, açık kestane.", "Renk kodu 5.3 • Kontrol " + date(39)],
+    ["Mert A.", 0, 2, date(-10) + " · Makasla kısa kesim.", "Yanlar kısa, üstler uzun."],
+    ["Selin Y.", 2, 2, "", "Nem bakımı • Kontrol " + date(33)],
+    ["Emre S.", 4, 3, date(4) + " · Sakal düzeltme.", "Yeni saat için arayın."],
+    ["Duygu P.", 1, 2, date(13) + " · Dalgalı fön.", "Uçlara hafif dalga."],
+    ["Ayşe D.", 2, 1, date(-3) + " · Protein bakımı.", "Saç uçları kuru."],
+    ["Can B.", 0, 0, date(-14) + " · Saç kesimi.", "Ense doğal kalsın."],
     null,
-    ["Zeynep T.", 3, 0, "14 Kas · Karamel balyaj.", "Önce renk seçilecek."],
+    ["Zeynep T.", 3, 0, date(-16) + " · Karamel balyaj.", "Önce renk seçilecek."],
     ["Burak K.", 4, 1, "", "İlk ziyaret."],
     null,
-    ["Derya M.", 1, 0, "5 Ara · Düz fön.", "Akşam daveti için."],
+    ["Derya M.", 1, 0, date(5) + " · Düz fön.", "Akşam daveti için."],
   ].map((row) => row && ({ name: row[0], service: row[1], state: row[2], past: row[3], note: row[4] }));
   const guests = ["Sena İ.", "Orhan C.", "İnci Ö.", "Tuna B.", "Gizem E.", "Melis D.", "Arda M.", "Çağla U.", "Özge Ş.", "Seray P.", "Ahmet İ.", "Simge V."];
   let editing = -1;
@@ -439,7 +452,7 @@
         return `<circle cx="60" cy="60" r="50" pathLength="100" style="stroke:var(--c${i})" stroke-dasharray="${arc} 100" stroke-dashoffset="-${start}"/>`;
       }).join("")}</svg><strong>${orders.length}</strong><small>sipariş</small></div>
       <div>${counts.map((n, i) => line(`<i style="background:var(--c${i})"></i>${[...delivery, "İade"][i]}`, n)).join("")}</div></div>`,
-      badge("12–18 Ara"));
+      badge(date(12) + " – " + date(18)));
   }
   function shopRender() {
     const complete = orders.filter(fulfilled), returns = orders.filter((o) => o.issue === 1);
@@ -530,7 +543,7 @@
     offer(5, "Ahmet Ç.", 0, 6900, 14, "09:45", "Dış cephe fotoğrafları teslim edildi.", 15, 17),
     offer(6, "Büşra E.", 1, 26000, 12, "15:30", "Yeni kiralık ilanlarını kendisi girecek.", 14, 21),
     offer(7, "Uğur B.", 3, 9500, 11, "14:10", "Sayfa sayısı netleşince aranacak.", 0, 0, 0, 22),
-    offer(8, "Sevgi V.", 2, 13200, 10, "10:45", "Aralık içerik planını onayladı.", 12, 16, 15),
+    offer(8, "Sevgi V.", 2, 13200, 10, "10:45", "Aylık içerik planını onayladı.", 12, 16, 15),
     offer(9, "Fırat G.", 1, 21800, 8, "16:05", "Sitede randevu formu da istiyor.", 9, 15),
     offer(10, "Birsen Ö.", 0, 7500, 5, "11:30", "Mağaza çekimi tamamlandı.", 6, 12, 12),
     offer(11, "Müge N.", 3, 12600, 3, "10:25", "Baskı için son dosya teslim edildi.", 5, 10, 9),
@@ -544,7 +557,7 @@
   ];
   const target = 150000;
   const overdue = (x) => x.signed && !x.paid && x.due < today;
-  const toCall = (x) => !x.signed && !x.called && x.call >= 14 && x.call <= 20;
+  const toCall = (x) => !x.signed && !x.called && x.call >= today && x.call <= today + 2;
   const approval = (x) => button("flip", x.id, x.signed ? "Onaylandı" + icon("check") : "Bekliyor" + icon("next"),
     x.signed ? "good" : "amber", x.name + (x.signed ? " · Onaylandı · Onayı kaldır" : " · Bekliyor · Onayla"));
   let noteId = 0;
@@ -566,9 +579,9 @@
         ["Bekleyen teklif", money(pending), waiting.length + " teklif", "clock"],
         ["Geciken ödeme", money(sum(late)), late.length + " vade geçti", "warn"],
         ["Onay oranı", percent(won.length, offers.length), offers.length + " teklif içinde"],
-        ["Yeni aday", offers.filter((x) => x.day >= 14).length, "Bu hafta gelen"],
-        ["Aranacak", calls.length, "Bu hafta"],
-        ["Ortalama teklif", mean(total + pending, offers.length), "Aralık ayı"],
+        ["Yeni aday", offers.filter((x) => x.day >= 14).length, "Son 5 günde"],
+        ["Aranacak", calls.length, "İki gün içinde"],
+        ["Ortalama teklif", mean(total + pending, offers.length), "Son teklifler"],
       ]) + split(bars("Onaylanan işler", breakdown, "teklif"),
         box("Bekleyen teklifler", list(waiting.slice(0, 3).map((x) =>
           `<li>${avatar(x.name)}${detail(x.name, jobs[x.job] + " · " + money(x.amount))}${approval(x)}</li>`),
@@ -581,7 +594,7 @@
         ${detail(x.name + " · " + money(x.amount), `${jobs[x.job]} · Sözleşme ${date(x.signed)}<br>Ödeme ${date(x.due)} · ${x.paid ? date(x.paid) + " alındı" : overdue(x) ? `<b class="loss">${today - x.due} gün gecikti</b>` : "Bekliyor"}`)}
         ${button("paid", x.id, x.paid ? "Geri al" : "Tahsil et", x.paid ? "" : "soft", x.name + (x.paid ? " tahsilatı geri al" : " tahsil et"))}</li>`)),
         picker(["Tümü", "Bekliyor", "Geciken", "Ödendi"], "Ödeme durumu")),
-      box("Aralık tahsilatı", line("Onaylanan", money(total)) + line("Tahsil edilen", money(collected)) +
+      box("Tahsilat özeti", line("Onaylanan", money(total)) + line("Tahsil edilen", money(collected)) +
         line("Bekleyen ödeme", money(total - collected), "total") + line("Geciken kısım", money(sum(late))) + goal), "work");
     }
     const rows = offers.filter((x) => [true, !x.signed, x.signed, toCall(x), x.day >= 14][filter]);
@@ -594,8 +607,8 @@
         : `<p class="wide hint">${esc(x.note)}</p>
           <div class="wide actions">${button("note", x.id, icon("edit") + "Notu düzenle", "link", x.name + " görüşme notunu düzenle")}
           ${x.signed ? badge("Vade " + date(x.due)) : button("call", x.id, x.called ? "Arandı ✓" : date(x.call) + " · Aradım", "soft", x.name + (x.called ? " aramayı geri al" : " arandı olarak işaretle"))}</div>`}
-      </li>`)), picker(["Tümü", "Bekliyor", "Onaylandı", "Bu hafta aranacak", "Yeni aday"], "Teklif durumu")),
-      box("Aralık hedefi", goal + line("Bekleyen teklif", money(pending)) +
+      </li>`)), picker(["Tümü", "Bekliyor", "Onaylandı", "Yakında aranacak", "Yeni aday"], "Teklif durumu")),
+      box("Aylık hedef", goal + line("Bekleyen teklif", money(pending)) +
         `<p class="hint">Duruma dokunarak onaylayın. Sözleşme bugün başlar, ödeme yedi gün sonra yapılır. Onay kaldırılırsa ödeme de iptal edilir.</p>` + link(2, "Ödemeleri gör")), "work");
   }
   function dealsAct(act, id) {
